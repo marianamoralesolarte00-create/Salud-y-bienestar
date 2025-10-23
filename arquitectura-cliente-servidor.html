@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitectura Cliente/Servidor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 2rem;
+            font-size: 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border-left: 5px solid #667eea;
+        }
+
+        .intro p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        h2 {
+            color: #667eea;
+            margin: 2rem 0 1rem 0;
+            font-size: 2rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+            border-color: #667eea;
+        }
+
+        .card h3 {
+            color: #667eea;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .icon {
+            font-size: 2.5rem;
+        }
+
+        .diagram {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .flow {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .flow-item {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            min-width: 200px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .arrow {
+            font-size: 3rem;
+            color: #667eea;
+        }
+
+        .feature-list {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .feature-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .feature-list li {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-list li:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+
+            .flow {
+                flex-direction: column;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏗️ Arquitectura Cliente / Servidor</h1>
+        
+        <div class="intro">
+            <p>La arquitectura cliente-servidor es un modelo de diseño de software en el que las tareas se distribuyen entre los proveedores de recursos o servicios, llamados servidores, y los solicitantes de servicios, llamados clientes. Este modelo fundamental es la base de las aplicaciones web modernas y permite la comunicación eficiente entre diferentes sistemas.</p>
+        </div>
+
+        <div class="diagram">
+            <h2>Flujo de Comunicación</h2>
+            <div class="flow">
+                <div class="flow-item">
+                    <div class="icon">💻</div>
+                    <h3>Cliente</h3>
+                    <p>Envía solicitudes</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="flow-item">
+                    <div class="icon">🌐</div>
+                    <h3>Internet</h3>
+                    <p>Protocolo HTTP/HTTPS</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="flow-item">
+                    <div class="icon">🖥️</div>
+                    <h3>Servidor</h3>
+                    <p>Procesa y responde</p>
+                </div>
+            </div>
+        </div>
+
+        <h2>Componentes Principales</h2>
+        <div class="grid">
+            <div class="card">
+                <h3><span class="icon">💻</span> Cliente</h3>
+                <p>Es la aplicación o dispositivo que solicita servicios. Puede ser un navegador web, una aplicación móvil, un programa de escritorio o cualquier software que necesite acceder a recursos remotos. El cliente inicia la comunicación enviando peticiones al servidor.</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🖥️</span> Servidor</h3>
+                <p>Es el sistema que proporciona servicios, recursos y datos a los clientes. Procesa las peticiones recibidas, ejecuta la lógica de negocio necesaria, accede a bases de datos y devuelve respuestas apropiadas. Un servidor puede atender múltiples clientes simultáneamente.</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🌐</span> Red de Comunicación</h3>
+                <p>El medio a través del cual clientes y servidores se comunican. Utiliza protocolos estándar como HTTP/HTTPS, TCP/IP, FTP, entre otros. La red puede ser local (LAN) o global (Internet).</p>
+            </div>
+        </div>
+
+        <h2>Características Fundamentales</h2>
+        <div class="feature-list">
+            <ul>
+                <li><strong>🔄 Distribución de tareas:</strong> El procesamiento se divide entre cliente (interfaz y presentación) y servidor (lógica de negocio y datos).</li>
+                <li><strong>📡 Comunicación mediante protocolos:</strong> Utilizan protocolos estandarizados como HTTP, HTTPS, FTP, SMTP para intercambiar información.</li>
+                <li><strong>🔐 Centralización de recursos:</strong> Los datos y servicios se mantienen centralizados en el servidor, facilitando su gestión y seguridad.</li>
+                <li><strong>⚡ Escalabilidad:</strong> Es posible agregar más clientes o servidores según las necesidades sin rediseñar toda la arquitectura.</li>
+                <li><strong>🔒 Seguridad mejorada:</strong> El servidor puede implementar medidas de seguridad centralizadas como autenticación, autorización y cifrado.</li>
+                <li><strong>♻️ Reutilización de servicios:</strong> Múltiples clientes pueden acceder a los mismos servicios del servidor simultáneamente.</li>
+                <li><strong>🛠️ Mantenimiento simplificado:</strong> Las actualizaciones se realizan en el servidor sin necesidad de modificar todos los clientes.</li>
+            </ul>
+        </div>
+
+        <h2>Ventajas de esta Arquitectura</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>✅ Gestión Centralizada</h3>
+                <p>Los recursos y datos se gestionan desde un punto central, facilitando el mantenimiento, las copias de seguridad y la implementación de políticas de seguridad.</p>
+            </div>
+
+            <div class="card">
+                <h3>✅ Acceso Concurrente</h3>
+                <p>Múltiples usuarios pueden acceder simultáneamente a los mismos recursos sin conflictos, con el servidor gestionando las peticiones de forma ordenada.</p>
+            </div>
+
+            <div class="card">
+                <h3>✅ Flexibilidad</h3>
+                <p>Los clientes y servidores pueden actualizarse o reemplazarse de forma independiente, siempre que mantengan los protocolos de comunicación establecidos.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipos de Alojamiento Web</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 50%, #48dbfb 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: zoomIn 0.8s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            color: #ff6b6b;
+            margin-bottom: 2rem;
+            font-size: 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .intro p {
+            font-size: 1.2rem;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .type-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            border-top: 6px solid;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .type-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(0,0,0,0.03) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .type-card:hover::before {
+            opacity: 1;
+        }
+
+        .type-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .type-card.shared { border-top-color: #ff6b6b; }
+        .type-card.vps { border-top-color: #feca57; }
+        .type-card.dedicated { border-top-color: #48dbfb; }
+        .type-card.cloud { border-top-color: #1dd1a1; }
+        .type-card.wordpress { border-top-color: #5f27cd; }
+        .type-card.reseller { border-top-color: #ff9ff3; }
+
+        .type-card .icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            text-align: center;
+        }
+
+        .type-card h2 {
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            border: none;
+        }
+
+        .type-card .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .type-card p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .features li {
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-left: 3px solid #3498db;
+            padding-left: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .features li:hover {
+            background: white;
+            transform: translateX(5px);
+        }
+
+        .ideal-for {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .ideal-for h3 {
+            color: white;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .ideal-for p {
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 0;
+        }
+
+        .price-range {
+            text-align: center;
+            padding: 1rem;
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            border-radius: 10px;
+            margin-top: 1rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #2c3e50;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+
+            .types-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📦 Tipos de Alojamiento Web</h1>
+        
+        <div class="intro">
+            <p>Existen diferentes tipos de hosting diseñados para satisfacer distintas necesidades, desde pequeños blogs personales hasta grandes aplicaciones empresariales. Elegir el tipo correcto es fundamental para el rendimiento y éxito de tu proyecto web.</p>
+        </div>
+
+        <div class="types-grid">
+            <!-- Hosting Compartido -->
+            <div class="type-card shared">
+                <span class="icon">🏘️</span>
+                <h2>Hosting Compartido</h2>
+                <p class="subtitle">Shared Hosting</p>
+                <p>Múltiples sitios web comparten los recursos de un mismo servidor físico, incluyendo CPU, RAM, espacio en disco y ancho de banda. Es como vivir en un edificio de apartamentos donde todos comparten las instalaciones.</p>
+                
+                <div class="features">
+                    <h3>✨ Características:</h3>
+                    <ul>
+                        <li>Recursos compartidos entre varios usuarios</li>
+                        <li>Panel de control intuitivo (cPanel/Plesk)</li>
+                        <li>Mantenimiento gestionado por el proveedor</li>
+                        <li>Configuración pre-establecida y limitada</li>
+                        <li>Instaladores automáticos incluidos</li>
+                    </ul>
+                </div>
+
+                <div class="ideal-for">
+                    <h3>👥 Ideal para:</h3>
+                    <p>Blogs personales, sitios web pequeños, portafolios, emprendedores que inician, sitios con tráfico moderado (menos de 10,000 visitas mensuales).</p>
+                </div>
+
+                <div class="price-range">💰 $2 - $10 USD/mes</div>
+            </div>
+
+            <!-- VPS -->
+            <div class="type-card vps">
+                <span class="icon">🏢</span>
+                <h2>VPS</h2>
+                <p class="subtitle">Virtual Private Server</p>
+                <p>Un servidor físico se divide en múltiples servidores virtuales independientes mediante virtualización. Cada VPS tiene recursos dedicados y funciona como un servidor independiente con su propio sistema operativo.</p>
+                
+                <div class="features">
+                    <h3>✨ Características:</h3>
+                    <ul>
+                        <li>Recursos dedicados garantizados</li>
+                        <li>Acceso root y control total del servidor</li>
+                        <li>Escalabilidad vertical (upgrade de recursos)</li>
+                        <li>Posibilidad de elegir sistema operativo</li>
+                        <li>Mayor rendimiento y estabilidad</li>
+                        <li>Aislamiento de otros usuarios</li>
+                    </ul>
+                </div>
+
+                <div class="ideal-for">
+                    <h3>👥 Ideal para:</h3>
+                    <p>Sitios web en crecimiento, aplicaciones web personalizadas, tiendas online medianas, desarrolladores que necesitan control, tráfico entre 10,000 - 100,000 visitas mensuales.</p>
+                </div>
+
+                <div class="price-range">💰 $20 - $100 USD/mes</div>
+            </div>
+
+            <!-- Servidor Dedicado -->
+            <div class="type-card dedicated">
+                <span class="icon">🏰</span>
+                <h2>Servidor Dedicado</h2>
+                <p class="subtitle">Dedicated Server</p>
+                <p>Un servidor físico completo exclusivo para un solo cliente. Tienes control total sobre todos los recursos del hardware y puedes configurarlo completamente según tus necesidades específicas.</p>
+                
+                <div class="features">
+                    <h3>✨ Características:</h3>
+                    <ul>
+                        <li>100% de recursos del servidor para ti</li>
+                        <li>Máximo rendimiento y velocidad</li>
+                        <li>Control absoluto de configuración</li>
+                        <li>Múltiples direcciones IP disponibles</li>
+                        <li>Opciones de hardware personalizables</li>
+                        <li>Seguridad y privacidad máximas</li>
+                    </ul>
+                </div>
+
+                <div class="ideal-for">
+                    <h3>👥 Ideal para:</h3>
+                    <p>Grandes empresas, aplicaciones de alto tráfico, sitios de comercio electrónico grandes, aplicaciones que requieren procesamiento intensivo, más de 100,000 visitas mensuales.</p>
+                </div>
+
+                <div class="price-range">💰 $80 - $500+ USD/mes</div>
+            </div>
+
+            <!-- Cloud Hosting -->
+            <div class="type-card cloud">
+                <span class="icon">☁️</span>
+                <h2>Cloud Hosting</h2>
+                <p class="subtitle">Alojamiento en la Nube</p>
+                <p>Utiliza una red de múltiples servidores virtuales y físicos interconectados. Los recursos se distribuyen dinámicamente entre los servidores, ofreciendo flexibilidad y alta disponibilidad sin punto único de fallo.</p>
+                
+                <div class="features">
+                    <h3>✨ Características:</h3>
+                    <ul>
+                        <li>Escalabilidad horizontal ilimitada</li>
+                        <li>Alta disponibilidad (99.9% uptime)</li>
+                        <li>Pago por uso de recursos</li>
+                        <li>Balanceo de carga automático</li>
+                        <li>Resistencia a caídas de servidor</li>
+                        <li>Backup y recuperación automática</li>
+                    </ul>
+                </div>
+
+                <div class="ideal-for">
+                    <h3>👥 Ideal para:</h3>
+                    <p>Sitios con tráfico variable o en crecimiento, aplicaciones SaaS, startups escalables, proyectos que requieren alta disponibilidad, sitios con picos de tráfico impredecibles.</p>
+                </div>
+
+                <div class="price-range">💰 $10 - $200+ USD/mes</div>
+            </div>
+
+            <!-- WordPress Hosting -->
+            <div class="type-card wordpress">
+                <span class="icon">📝</span>
+                <h2>Hosting WordPress</h2>
+                <p class="subtitle">WordPress Managed Hosting</p>
+                <p>Hosting especializado y optimizado específicamente para sitios WordPress. Incluye configuraciones pre-establecidas, plugins de caché, actualizaciones automáticas y soporte especializado en WordPress.</p>
+                
+                <div class="features">
+                    <h3>✨ Características:</h3>
+                    <ul>
+                        <li>WordPress pre-instalado y configurado</li>
+                        <li>Actualizaciones automáticas de WP</li>
+                        <li>Caché optimizado para WordPress</li>
+                        <li>Seguridad específica anti-malware</li>
+                        <li>Staging para pruebas</li>
+                        <li>Soporte experto en WordPress</li>
+                    </ul>
+                </div>
+
+                <div class="ideal-for">
+                    <h3>👥 Ideal para:</h3>
+                    <p>Blogs profesionales, sitios corporativos en WordPress, tiendas WooCommerce, usuarios que prefieren no gestionar aspectos técnicos, sitios que priorizan velocidad y seguridad.</p>
+                </div>
+
+                <div class="price-range">💰 $15 - $50 USD/mes</div>
+            </div>
+
+            <!-- Hosting Reseller -->
+            <div class="type-card reseller">
+                <span class="icon">🔄</span>
+                <h2>Hosting Reseller</h2>
+                <p class="subtitle">Reventa de Hosting</p>
+                <p>Te permite comprar recursos de hosting al por mayor y revenderlos a tus propios clientes bajo tu marca. Puedes crear tus propios planes, establecer precios y gestionar múltiples cuentas de hosting.</p>
+                
+                <div class="features">
+                    <h3>✨ Características:</h3>
+                    <ul>
+                        <li>Panel WHM para gestión de cuentas</li>
+                        <li>Creación de planes personalizados</li>
+                        <li>White label (marca propia)</li>
+                        <li>Facturación independiente</li>
+                        <li>Gestión de múltiples clientes</li>
+                        <li>Recursos compartidos entre clientes</li>
+                    </ul>
+                </div>
+
+                <div class="ideal-for">
+                    <h3>👥 Ideal para:</h3>
+                    <p>Diseñadores web que ofrecen hosting a clientes, agencias digitales, emprendedores que quieren iniciar negocio de hosting, freelancers que gestionan múltiples sitios.</p>
+                </div>
+
+                <div class="price-range">💰 $20 - $80 USD/mes</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .features h3 {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features

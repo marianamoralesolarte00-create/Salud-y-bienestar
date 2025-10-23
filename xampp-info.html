@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XAMPP - Servidor Local de Desarrollo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #ff6b6b 0%, #f06449 100%);
+            border-radius: 25px;
+            padding: 4rem 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 60px rgba(255, 107, 107, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero .subtitle {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.8rem;
+            font-weight: 300;
+        }
+
+        .hero .logo {
+            font-size: 6rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #ff6b6b;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 4px solid #ff6b6b;
+            padding-bottom: 0.5rem;
+        }
+
+        .definition {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border-left: 6px solid #ff6b6b;
+        }
+
+        .definition p {
+            font-size: 1.3rem;
+            line-height: 1.9;
+            color: #333;
+        }
+
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .component {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            border-top: 5px solid;
+        }
+
+        .component:nth-child(1) { border-top-color: #e74c3c; }
+        .component:nth-child(2) { border-top-color: #3498db; }
+        .component:nth-child(3) { border-top-color: #9b59b6; }
+        .component:nth-child(4) { border-top-color: #f39c12; }
+
+        .component:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .component .icon {
+            font-size: 3.5rem;
+            display: block;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .component h3 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .component p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .features-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .advantages, .uses {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2.5rem;
+            border-radius: 15px;
+            color: white;
+        }
+
+        .advantages h3, .uses h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .advantages ul, .uses ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .advantages li, .uses li {
+            padding: 1rem;
+            margin: 0.8rem 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid white;
+        }
+
+        .advantages li:hover, .uses li:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(10px);
+        }
+
+        .installation {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .installation h3 {
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .steps {
+            list-style: none;
+            counter-reset: step-counter;
+            padding: 0;
+        }
+
+        .steps li {
+            counter-increment: step-counter;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            background: white;
+            border-radius: 10px;
+            position: relative;
+            padding-left: 4rem;
+            font-size: 1.1rem;
+            color: #333;
+            line-height: 1.7;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .steps li:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .steps li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .warning h4 {
+            color: #856404;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .warning p {
+            color: #856404;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        .tips {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .tips h3 {
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tip-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .tip-card h4 {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tip-card p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .structure {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            font-family: 'Courier New', monospace;
+        }
+
+        .structure pre {
+            background: #2c3e50;
+            color: #1abc9c;
+            padding: 2rem;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .comparison {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison h3 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .vs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .vs-item {
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .vs-item.xampp {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .vs-item.production {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            color: white;
+        }
+
+        .vs-item h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .vs-item.production h4 {
+            color: white;
+        }
+
+        .vs-item ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .vs-item li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .vs-item li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .features-container, .vs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <span class="logo">🚀</span>
+            <h1>XAMPP</h1>
+            <p class="subtitle">Tu Servidor de Desarrollo Local Completo</p>
+        </div>
+
+        <div class="section">
+            <h2>¿Qué es XAMPP?</h2>
+            
+            <div class="definition">
+                <p><strong>XAMPP</strong> es un paquete de software libre y gratuito que integra los componentes esenciales para crear un servidor web local completo en tu computadora. El nombre es un acrónimo que representa: <strong>X</strong> (multiplataforma), <strong>A</strong>pache, <strong>M</strong>ariaDB/MySQL, <strong>P</strong>HP y <strong>P</strong>erl.</p>
+            </div>
+
+            <p style="font-size: 1.2rem; color: #555; line-height: 1.9; margin-bottom: 2rem;">
+                Desarrollado por Apache Friends, XAMPP permite a desarrolladores crear y probar sitios web y aplicaciones en un entorno local antes de publicarlos en Internet. Es la herramienta perfecta para aprender desarrollo web, probar proyectos y desarrollar sin necesidad de contratar hosting.
+            </p>
+
+            <h2 style="margin-top: 3rem;">Componentes Principales</h2>
+            
+            <div class="components-grid">
+                <div class="component">
+                    <span class="icon">🌐</span>
+                    <h3>Apache</h3>
+                    <p>Servidor web HTTP de código abierto más utilizado en el mundo. Procesa solicitudes HTTP y entrega páginas web al navegador. Es el corazón del servidor web que interpreta y ejecuta tus archivos.</p>
+                </div>
+
+                <div class="component">
+                    <span class="icon">🗄️</span>
+                    <h3>MySQL/MariaDB</h3>
+                    <p>Sistema de gestión de bases de datos relacional. MariaDB es un fork mejorado de MySQL que almacena, organiza y permite consultar datos de forma estructurada. Esencial para sitios dinámicos.</p>
+                </div>
+
+                <div class="component">
+                    <span class="icon">🐘</span>
+                    <h3>PHP</h3>
+                    <p>Lenguaje de programación del lado del servidor diseñado específicamente para desarrollo web. Permite crear páginas dinámicas, procesar formularios, interactuar con bases de datos y mucho más.</p>
+                </div>
+
+                <div class="component">
+                    <span class="icon">📜</span>
+                    <h3>Perl</h3>
+                    <p>Lenguaje de programación versátil, especialmente útil para procesamiento de texto, administración de sistemas y scripts CGI. Aunque menos usado que PHP, sigue siendo valioso para tareas específicas.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Características y Ventajas de XAMPP</h2>
+
+            <div class="features-container">
+                <div class="advantages">
+                    <h3>✨ Ventajas Principales</h3>
+                    <ul>
+                        <li><strong>💯 Totalmente Gratuito:</strong> Sin costos de licencia, libre para uso personal y comercial</li>
+                        <li><strong>⚡ Instalación Rápida:</strong> Configura todo el entorno en minutos con un solo instalador</li>
+                        <li><strong>🖥️ Multiplataforma:</strong> Disponible para Windows, Linux y macOS</li>
+                        <li><strong>🎓 Ideal para Aprender:</strong> Perfecto para estudiantes y principiantes en desarrollo web</li>
+                        <li><strong>🔧 Fácil de Usar:</strong> Panel de control intuitivo para gestionar servicios</li>
+                        <li><strong>📦 Todo Integrado:</strong> No necesitas instalar componentes por separado</li>
+                        <li><strong>🚫 Sin Internet:</strong> Desarrolla completamente offline sin depender de conexión</li>
+                    </ul>
+                </div>
+
+                <div class="uses">
+                    <h3>🎯 Casos de Uso</h3>
+                    <ul>
+                        <li><strong>Desarrollo Local:</strong> Crear y probar sitios web antes de publicarlos</li>
+                        <li><strong>Aprendizaje:</strong> Practicar PHP, MySQL y desarrollo web en general</li>
+                        <li><strong>Pruebas WordPress:</strong> Instalar y probar WordPress localmente</li>
+                        <li><strong>Desarrollo de APIs:</strong> Crear y probar interfaces de programación</li>
+                        <li><strong>Proyectos Universitarios:</strong> Realizar trabajos y prácticas académicas</li>
+                        <li><strong>Prototipado:</strong> Crear prototipos funcionales rápidamente</li>
+                        <li><strong>Testing:</strong> Probar código sin afectar sitios en producción</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Cómo Instalar XAMPP</h2>
+
+            <div class="installation">
+                <h3>📥 Proceso de Instalación</h3>
+                <ol class="steps">
+                    <li>Descarga XAMPP desde el sitio oficial: <strong>www.apachefriends.org</strong> - Elige la versión compatible con tu sistema operativo (Windows, Linux o macOS).</li>
+                    
+                    <li>Ejecuta el instalador descargado con permisos de administrador. En Windows, haz clic derecho y selecciona "Ejecutar como administrador".</li>
+                    
+                    <li>Selecciona los componentes que deseas instalar. Para desarrollo web básico, asegúrate de incluir Apache, MySQL, PHP y phpMyAdmin.</li>
+                    
+                    <li>Elige la carpeta de instalación. La ubicación predeterminada suele ser <strong>C:\xampp</strong> en Windows o <strong>/opt/lampp</strong> en Linux.</li>
+                    
+                    <li>Completa la instalación y lanza el Panel de Control de XAMPP. Desde aquí podrás iniciar y detener los servicios necesarios.</li>
+                    
+                    <li>Inicia los servicios de Apache y MySQL haciendo clic en los botones "Start". Verás indicadores verdes cuando estén activos.</li>
+                    
+                    <li>Verifica la instalación abriendo tu navegador y accediendo a <strong>http://localhost</strong>. Deberías ver la página de bienvenida de XAMPP.</li>
+                </ol>
+            </div>
+
+            <div class="warning">
+                <h4>⚠️ Advertencia de Seguridad</h4>
+                <p><strong>XAMPP NO está diseñado para entornos de producción.</strong> Está configurado para facilidad de uso en desarrollo local, no para seguridad. Nunca uses XAMPP como servidor web público en Internet. Las configuraciones predeterminadas incluyen contraseñas vacías y permisos abiertos que son vulnerables a ataques.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Estructura de Directorios</h2>
+
+            <div class="structure">
+                <h3 style="color: #2c3e50; margin-bottom: 1rem;">📁 Carpetas Importantes de XAMPP:</h3>
+                <pre>
+xampp/
+│
+├── htdocs/              ← Aquí van tus proyectos web
+│   ├── index.php        (Página principal)
+│   └── tu-proyecto/     (Tus carpetas de proyectos)
+│
+├── mysql/               ← Archivos de MySQL/MariaDB
+│   └── data/            (Bases de datos)
+│
+├── apache/              ← Configuración de Apache
+│   └── conf/            (Archivos de configuración)
+│
+├── php/                 ← Archivos de PHP
+│   └── php.ini          (Configuración de PHP)
+│
+├── phpMyAdmin/          ← Interfaz web para bases de datos
+│
+└── xampp-control.exe    ← Panel de control (Windows)
+                </pre>
+            </div>
+
+            <div class="tips">
+                <h3>💡 Consejos Útiles</h3>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h4>🌐 Acceso a tus Proyectos</h4>
+                        <p>Coloca tus archivos en <strong>htdocs/</strong> y accede mediante <strong>http://localhost/tu-proyecto</strong></p>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>🗄️ phpMyAdmin</h4>
+                        <p>Gestiona bases de datos fácilmente en <strong>http://localhost/phpmyadmin</strong></p>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>🔧 Cambiar Puerto</h4>
+                        <p>Si el puerto 80 está ocupado, puedes cambiar Apache a otro puerto desde la configuración</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>💾 Respaldos</h4>
+                        <p>Exporta tus bases de datos regularmente desde phpMyAdmin para evitar pérdidas de datos</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>🔄 Reiniciar Servicios</h4>
+                        <p>Después de cambios en configuración, reinicia Apache y MySQL para aplicar cambios</p>
+                    </div>
+
+                    <div class="tip-card">
+                        <h4>📝 Logs de Error</h4>
+                        <p>Revisa los logs en la carpeta <strong>apache/logs/</strong> si algo no funciona correctamente</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>XAMPP vs Hosting en Producción</h2>
+
+            <div class="comparison">
+                <h3>🆚 Diferencias Clave</h3>
+                <div class="vs-grid">
+                    <div class="vs-item xampp">
+                        <h4>🖥️ XAMPP (Desarrollo Local)</h4>
+                        <ul>
+                            <li>Solo tú puedes acceder</li>
+                            <li>Configuración simplificada</li>
+                            <li>Seguridad mínima</li>
+                            <li>Recursos de tu computadora</li>
+                            <li>Ideal para pruebas y desarrollo</li>
+                            <li>Totalmente gratuito</li>
+                            <li>No requiere Internet</li>
+                            <li>Fácil de instalar y usar</li>
+                        </ul>
+                    </div>
+
+                    <div class="vs-item production">
+                        <h4>🌐 Hosting en Producción</h4>
+                        <ul>
+                            <li>Accesible desde cualquier lugar</li>
+                            <li>Configuración optimizada</li>
+                            <li>Seguridad robusta</li>
+                            <li>Servidores dedicados</li>
+                            <li>Para sitios web públicos</li>
+                            <li>Costo mensual/anual</li>
+                            <li>Disponible 24/7</li>
+                            <li>Soporte profesional</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2.5rem; border-radius: 15px; margin-top: 2rem; text-align: center;">
+                <h3 style="color: white; font-size: 2rem; margin-bottom: 1rem;">🎯 Conclusión</h3>
+                <p style="font-size: 1.3rem; line-height: 1.8;">
+                    XAMPP es la herramienta perfecta para comenzar en el desarrollo web. Te permite aprender, experimentar y desarrollar proyectos completos sin costo alguno. Una vez que tu proyecto esté listo y probado en XAMPP, puedes migrarlo a un servicio de hosting profesional para hacerlo accesible al mundo.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-top: 1rem;">
+                    <strong>Recuerda:</strong> XAMPP para desarrollo local, Hosting para producción. ¡Domina ambos para ser un desarrollador web completo!
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

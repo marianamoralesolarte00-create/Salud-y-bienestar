@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alojamiento Web / Hosting</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            animation: slideIn 0.8s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        h1 {
+            color: #1e3c72;
+            margin-bottom: 2rem;
+            font-size: 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white;
+            border: none;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+        }
+
+        h2 {
+            color: #1e3c72;
+            margin: 2rem 0 1.5rem 0;
+            font-size: 2rem;
+            border-bottom: 3px solid #2a5298;
+            padding-bottom: 0.5rem;
+        }
+
+        .definition-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            border-left: 6px solid #1e3c72;
+        }
+
+        .definition-box p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: #333;
+        }
+
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .component-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            border-top: 4px solid #2a5298;
+        }
+
+        .component-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(42, 82, 152, 0.3);
+            border-top-width: 6px;
+        }
+
+        .component-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .component-card h3 {
+            color: #1e3c72;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .component-card p {
+            color: #555;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .info-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .info-section h3 {
+            color: #1e3c72;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-section p {
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .features-list {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .features-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            padding: 1.2rem;
+            margin: 0.8rem 0;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            border-radius: 10px;
+            border-left: 5px solid #1e3c72;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            color: #333;
+        }
+
+        .features-list li:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(30, 60, 114, 0.3);
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .highlight h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .highlight p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>☁️ Alojamiento Web / Hosting</h1>
+        
+        <div class="hero">
+            <h2>¿Qué es el Hosting Web?</h2>
+            <p>El hosting o alojamiento web es el servicio fundamental que permite que tu sitio web sea accesible en Internet las 24 horas del día, los 7 días de la semana.</p>
+        </div>
+
+        <div class="definition-box">
+            <p><strong>Definición completa:</strong> El alojamiento web es un servicio proporcionado por empresas especializadas que ofrecen espacio en servidores físicos o virtuales, junto con la infraestructura necesaria para almacenar archivos, bases de datos y todo el contenido de un sitio web, permitiendo que este sea accesible desde cualquier lugar del mundo a través de Internet.</p>
+        </div>
+
+        <h2>Componentes Esenciales del Hosting</h2>
+        <div class="components-grid">
+            <div class="component-card">
+                <span class="icon">💾</span>
+                <h3>Espacio de Almacenamiento</h3>
+                <p>Disco duro donde se guardan todos los archivos de tu sitio web: HTML, CSS, JavaScript, imágenes, videos y demás recursos necesarios para su funcionamiento.</p>
+            </div>
+
+            <div class="component-card">
+                <span class="icon">🗄️</span>
+                <h3>Bases de Datos</h3>
+                <p>Sistemas como MySQL, PostgreSQL o MongoDB que almacenan datos estructurados de tu aplicación web, usuarios, productos, comentarios y toda la información dinámica.</p>
+            </div>
+
+            <div class="component-card">
+                <span class="icon">📧</span>
+                <h3>Cuentas de Correo</h3>
+                <p>Servicio de correo electrónico personalizado con tu dominio (@tuempresa.com), incluyendo gestión de cuentas, filtros antispam y almacenamiento.</p>
+            </div>
+
+            <div class="component-card">
+                <span class="icon">🌐</span>
+                <h3>Gestión de Dominios</h3>
+                <p>Herramientas para administrar tu nombre de dominio, configurar DNS, subdominios y dirigir el tráfico hacia tu servidor correctamente.</p>
+            </div>
+
+            <div class="component-card">
+                <span class="icon">🔒</span>
+                <h3>Certificados SSL/TLS</h3>
+                <p>Encriptación de datos mediante HTTPS para proteger la información entre el navegador del usuario y tu servidor, esencial para la seguridad y confianza.</p>
+            </div>
+
+            <div class="component-card">
+                <span class="icon">📊</span>
+                <h3>Ancho de Banda</h3>
+                <p>Cantidad de datos que puede transferirse entre tu sitio y los visitantes. Un mayor ancho de banda permite más tráfico y cargas más rápidas.</p>
+            </div>
+        </div>
+
+        <h2>¿Cómo Funciona el Hosting?</h2>
+        <div class="info-section">
+            <h3>Proceso paso a paso:</h3>
+            <p><strong>1. Almacenamiento:</strong> Subes los archivos de tu sitio web al servidor del proveedor de hosting mediante FTP, panel de control o Git.</p>
+            <p><strong>2. Configuración DNS:</strong> Tu dominio se configura para apuntar a la dirección IP del servidor donde está alojado tu sitio.</p>
+            <p><strong>3. Solicitud del usuario:</strong> Cuando alguien escribe tu dominio en su navegador, se envía una solicitud al servidor.</p>
+            <p><strong>4. Respuesta del servidor:</strong> El servidor procesa la solicitud, recupera los archivos necesarios y los envía al navegador del usuario.</p>
+            <p><strong>5. Visualización:</strong> El navegador recibe los archivos y renderiza tu sitio web para que el usuario pueda verlo e interactuar.</p>
+        </div>
+
+        <h2>Servicios Adicionales Incluidos</h2>
+        <div class="features-list">
+            <ul>
+                <li><strong>🛡️ Copias de seguridad automáticas:</strong> Respaldos periódicos de todos tus datos para prevenir pérdidas de información.</li>
+                <li><strong>🔥 Firewall y protección DDoS:</strong> Sistemas de seguridad que protegen tu sitio de ataques maliciosos y tráfico no deseado.</li>
+                <li><strong>⚡ CDN (Red de Distribución de Contenido):</strong> Distribución de tu contenido en servidores globales para acelerar la carga en diferentes ubicaciones.</li>
+                <li><strong>📈 Panel de control (cPanel/Plesk):</strong> Interfaz gráfica intuitiva para gestionar todos los aspectos de tu hosting sin conocimientos técnicos avanzados.</li>
+                <li><strong>🔧 Instaladores automáticos:</strong> Herramientas como Softaculous para instalar WordPress, Joomla, Drupal y otras aplicaciones con un solo clic.</li>
+                <li><strong>👨‍💻 Soporte técnico 24/7:</strong> Asistencia profesional disponible en todo momento para resolver problemas y dudas.</li>
+                <li><strong>📊 Estadísticas y análisis:</strong> Herramientas para monitorear el tráfico, rendimiento y uso de recursos de tu sitio web.</li>
+            </ul>
+        </div>
+
+        <div class="highlight">
+            <h3>💡 Importancia del Hosting</h3>
+            <p>Un buen servicio de hosting es fundamental para el éxito de tu presencia en línea. Afecta directamente la velocidad de carga, disponibilidad, seguridad y experiencia de tus usuarios. Elegir el hosting adecuado puede marcar la diferencia entre un sitio web exitoso y uno que frustra a sus visitantes.</p>
+        </div>
+    </div>
+</body>
+</html>
